@@ -3,7 +3,7 @@ import { projects } from "@/lib/projects";
 import { siteConfig } from "@/lib/site";
 
 const aiProjectCount = projects.filter((project) =>
-  /gemini|ai/i.test(`${project.title} ${project.desc} ${project.stack}`),
+  /gemini|\bai\b/i.test(`${project.title} ${project.desc} ${project.stack}`),
 ).length;
 
 export function About() {

@@ -1,148 +1,40 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Menu, Moon, Sun, X } from "lucide-react";
-import { Logo } from "@/components/logo";
-import { siteConfig } from "@/lib/site";
-import { cn } from "@/lib/utils";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import { projects } from "@/lib/projects";
 
-const navItems = ["Work", "Skills", "About", "Contact"] as const;
+const items = [
+  { label: "Work", href: "#work", count: String(projects.length).padStart(2, "0") },
+  { label: "Service", href: "#service", count: "3" },
+  { label: "Experience", href: "#experience" },
+  { label: "Contact", href: "#contact" },
+];
 
-type NavbarProps = {
-  isScrolled: boolean;
-  onMenuOpenChange?: (open: boolean) => void;
-};
-
-export function Navbar({ isScrolled, onMenuOpenChange }: NavbarProps) {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [theme, setTheme] = useState<"dark" | "light">(() => {
-    if (typeof document === "undefined") return "dark";
-    return document.documentElement.getAttribute("data-theme") === "light"
-      ? "light"
-      : "dark";
-  });
+export function Navbar() {
+  const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    onMenuOpenChange?.(isMenuOpen);
-    document.body.style.overflow = isMenuOpen ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") { setOpen(false); menuButton.current?.focus(); }
     };
-  }, [isMenuOpen, onMenuOpenChange]);
-
-  const toggleTheme = () => {
-    const next = theme === "dark" ? "light" : "dark";
-    setTheme(next);
-    document.documentElement.setAttribute("data-theme", next);
-    try {
-      localStorage.setItem("theme", next);
-    } catch {
-      // ignore storage failures
-    }
-  };
-
-  const closeMenu = () => setIsMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
-    <>
-      <nav
-        className={cn(
-          "fixed top-0 w-full z-50 transition-all duration-300 px-4 md:px-12 lg:px-32 py-6 flex items-center justify-between",
-          isScrolled ? "nav-scrolled py-4" : "bg-transparent",
-        )}
-      >
-        <a href="#top" aria-label={`${siteConfig.brand} home`}>
-          <Logo />
-        </a>
-
-        <div className="hidden md:flex items-center gap-10">
-          {navItems.map((item) => (
-            <a
-              key={item}
-              href={`#${item.toLowerCase()}`}
-              className="text-[14px] font-medium text-muted hover:text-foreground transition-colors"
-            >
-              {item}
-            </a>
-          ))}
-
-          <button
-            type="button"
-            onClick={toggleTheme}
-            className="p-2 text-muted hover:text-foreground transition-colors"
-            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
-          >
-            {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
-          </button>
-
-          <a
-            href={siteConfig.links.resume}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-6 py-2 border border-border-subtle rounded-full text-xs font-bold hover:bg-foreground hover:text-background transition-all"
-          >
-            RESUME
-          </a>
-        </div>
-
-        <div className="flex items-center gap-4 md:hidden">
-          <button
-            type="button"
-            onClick={toggleTheme}
-            className="p-2 text-muted hover:text-foreground transition-colors"
-            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
-          >
-            {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
-          </button>
-          <button
-            type="button"
-            className="text-foreground p-2"
-            onClick={() => setIsMenuOpen((open) => !open)}
-            aria-expanded={isMenuOpen}
-            aria-label={isMenuOpen ? "Close Menu" : "Open Menu"}
-          >
-            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
+    <header className="site-header">
+      <a href="#contact" className="availability"><span />Available for New Project</a>
+      <nav className="desktop-nav" aria-label="Main navigation">
+        {items.map((item) => <a key={item.href} href={item.href}>{item.label}{item.count && <small>[{item.count}]</small>}</a>)}
       </nav>
-
-      <div
-        className={cn(
-          "fixed inset-0 bg-background z-[60] flex flex-col items-center justify-center transition-transform duration-500 md:hidden",
-          isMenuOpen ? "translate-y-0" : "translate-y-full",
-        )}
-        aria-hidden={!isMenuOpen}
-      >
-        <button
-          type="button"
-          className="absolute top-6 right-6 text-foreground p-2"
-          onClick={closeMenu}
-          aria-label="Close Menu"
-        >
-          <X size={32} />
-        </button>
-        <div className="flex flex-col items-center gap-8">
-          {navItems.map((item) => (
-            <a
-              key={item}
-              href={`#${item.toLowerCase()}`}
-              className="text-4xl font-bold text-foreground tracking-tight"
-              onClick={closeMenu}
-            >
-              {item}
-            </a>
-          ))}
-          <a
-            href={siteConfig.links.resume}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-4 px-8 py-3 border border-border-subtle rounded-full text-sm font-bold"
-            onClick={closeMenu}
-          >
-            Resume
-          </a>
-        </div>
-      </div>
-    </>
+      <a href="#contact" className="pill pill-dark header-cta">Let’s Talk <ArrowUpRight size={19} /></a>
+      <button ref={menuButton} type="button" className="menu-toggle" aria-expanded={open} aria-controls="mobile-navigation" aria-label={open ? "Close navigation" : "Open navigation"} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
+      <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation" hidden={!open}>
+        {items.map((item) => <a key={item.href} href={item.href} onClick={() => setOpen(false)}>{item.label}<ArrowUpRight size={18} /></a>)}
+      </nav>
+    </header>
   );
 }

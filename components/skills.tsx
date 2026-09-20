@@ -18,6 +18,7 @@ export function Skills() {
           {skillCategories.map((cat) => (
             <div
               key={cat.id}
+              data-tilt="skill"
               className="skill-card p-8 bg-card border border-border-subtle rounded-[24px] hover:border-accent/30 transition-all group"
             >
               <div className="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center mb-6 text-accent font-bold">
