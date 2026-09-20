@@ -28,34 +28,40 @@ export function Work() {
               </span>
               <div className="flex-1 transition-transform md:group-hover:translate-x-[8px]">
                 <h3 className="text-xl md:text-2xl font-bold text-foreground mb-2 tracking-tight">
-                  <a
-                    href={primaryHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-accent transition-colors flex items-center gap-3 w-fit"
-                  >
-                    {project.title}
-                    <ExternalLink
-                      size={16}
-                      className="opacity-0 group-hover:opacity-100 transition-opacity text-accent"
-                    />
-                  </a>
+                  {primaryHref ? (
+                    <a
+                      href={primaryHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-accent transition-colors flex items-center gap-3 w-fit"
+                    >
+                      {project.title}
+                      <ExternalLink
+                        size={16}
+                        className="opacity-0 group-hover:opacity-100 transition-opacity text-accent"
+                      />
+                    </a>
+                  ) : (
+                    project.title
+                  )}
                 </h3>
                 <p className="text-sm text-muted mb-4 max-w-xl">{project.desc}</p>
                 <p className="text-[10px] text-muted uppercase tracking-widest">
                   {project.stack}
                 </p>
               </div>
-              <div className="mt-6 md:mt-0">
-                <a
-                  href={project.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="md:opacity-0 group-hover:opacity-100 transition-all text-accent font-bold flex items-center gap-2 text-sm hover:underline"
-                >
-                  View GitHub <ArrowRight size={16} />
-                </a>
-              </div>
+              {project.link && (
+                <div className="mt-6 md:mt-0">
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="md:opacity-0 group-hover:opacity-100 transition-all text-accent font-bold flex items-center gap-2 text-sm hover:underline"
+                  >
+                    View GitHub <ArrowRight size={16} />
+                  </a>
+                </div>
+              )}
             </div>
           );
         })}

@@ -3,26 +3,24 @@ export type Project = {
   title: string;
   desc: string;
   stack: string;
-  link: string;
+  link?: string;
   external?: string;
 };
 
 export const projects: Project[] = [
   {
     id: "01",
-    title: "Atelier",
-    desc: "AI outfit suggestions based on weather, occasion & cost-per-wear expense tracking.",
-    stack: "Flutter · Gemini API · Supabase · Node.js",
-    link: "https://github.com/sodhruv28/warddrob",
-    external: "https://warddrob.vercel.app",
+    title: "Parth - Therapy Centre Management System",
+    desc: "Therapy centre management app and web admin panel, independently released on Google Play Store.",
+    stack: "Flutter · Supabase · GetX · Google Play Console",
+    external: "https://play.google.com/store/apps/details?id=com.parthcare.app",
   },
   {
     id: "02",
-    title: "The Secret Diary Of US",
-    desc: "A private digital sanctuary for couples to share memories, track moods, and preserve intimate moments securely with AI insights.",
-    stack: "Flutter · Gemini API · MongoDB · Node.js",
-    link: "https://github.com/sodhruv28/MINE",
-    external: "https://thesecretdiaryofus.in/",
+    title: "FTD Innovations - Drone & Defense Commercial Platform",
+    desc: "Marketing site with GSAP scroll-led motion, SVG animation paths, a coverflow product slider, and responsive canvas scaling.",
+    stack: "Next.js 14 · TypeScript · Tailwind CSS · GSAP",
+    external: "https://www.ftd-innovations.com/",
   },
   {
     id: "03",
@@ -34,11 +32,10 @@ export const projects: Project[] = [
   },
   {
     id: "04",
-    title: "QR Restaurant System",
-    desc: "QR-based ordering, live order tracking, admin dashboard and Stripe payments.",
-    stack: "Next.js · Socket.IO · Stripe · MongoDB",
-    link: "https://github.com/sodhruv28/MENU-app",
-    external: "https://myqr-menu.vercel.app/",
+    title: "Aid-LINK - Tender Scraper & Monitoring Platform",
+    desc: "Tender scraping and monitoring platform that collected from 32 international sources. A recorded full run processed 1,732 tenders from 27 sources in 1 hour 33 minutes.",
+    stack: "React.js · Node.js · Express.js · MongoDB · C#/.NET · Selenium · SSE",
+    external: "https://aid-link.com/",
   },
   {
     id: "05",
@@ -47,14 +44,6 @@ export const projects: Project[] = [
     stack: "MERN · Socket.IO · WebRTC · Firebase",
     link: "https://github.com/sodhruv28/chatting",
     external: "https://chattingvc.netlify.app",
-  },
-  {
-    id: "06",
-    title: "Siksha",
-    desc: "Secure SaaS learning platform with course purchases and JWT authentication.",
-    stack: "React · Node.js · Express · MongoDB Atlas",
-    link: "https://github.com/sodhruv28/shiksha-main",
-    external: "https://shikshaaa.netlify.app",
   },
 ];
 
