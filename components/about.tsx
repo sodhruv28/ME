@@ -26,16 +26,15 @@ export function About() {
       <div className="inspo-about-content">
         <div className="inspo-about-text">
           <p>
-            I’m Dhruv Solanki, a full-stack developer based in Surat, India.
-            I take web and mobile products from the first screen to release.
-            For Parth, I built a therapy centre’s app and admin dashboard
-            and published the app on <strong>Google Play</strong>.
+            I’m Dhruv Solanki, a <strong>Full Stack Developer</strong> based in Surat, India.
+            My work spans backend engineering, full-stack development, Flutter applications
+            and computer vision.
           </p>
           <p>
-            I built Aid-LINK to collect tenders from <strong>32 international sources</strong>.
-            In one recorded run, it processed <strong>1,732 tenders from 27 sources</strong> in
-            1 hour and 33 minutes. I used Node.js for collection and streamed
-            progress to a React dashboard.
+            For Parth, I rebuilt the mobile app and web dashboard for therapy centres
+            and managed the Android release on <strong>Google Play</strong>.
+            My web work includes interactive product catalogues and scroll-driven
+            demonstrations for commercial websites.
           </p>
         </div>
         <div className="inspo-about-stats">

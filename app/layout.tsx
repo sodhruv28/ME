@@ -11,8 +11,9 @@ const manrope = Manrope({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: `${siteConfig.name} | Full Stack Developer`,
+  title: `${siteConfig.name} | Full Stack Developer & Flutter Developer`,
   description: siteConfig.description,
+  alternates: { canonical: "/" },
   keywords: [
     "Dhruv Solanki",
     "Full Stack Developer",
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
     apple: "/icon.svg",
   },
   openGraph: {
-    title: `${siteConfig.name} | Full Stack Developer`,
+    title: `${siteConfig.name} | Full Stack Developer & Flutter Developer`,
     description: siteConfig.description,
     url: siteConfig.url,
     siteName: `${siteConfig.name} Portfolio`,
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     images: ["/opengraph-image"],
-    title: `${siteConfig.name} | Full Stack Developer`,
+    title: `${siteConfig.name} | Full Stack Developer & Flutter Developer`,
     description: siteConfig.description,
   },
 };
@@ -50,6 +51,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${manrope.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">

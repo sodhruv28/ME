@@ -8,7 +8,7 @@ import { Navbar } from "@/components/navbar";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export function PortfolioShell({ children }: { children: React.ReactNode }) {
+export function PortfolioShell({ children, count }: { children: React.ReactNode; count: number }) {
   const containerRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const media = gsap.matchMedia();
@@ -45,7 +45,6 @@ export function PortfolioShell({ children }: { children: React.ReactNode }) {
         ease: "none",
         scrollTrigger: {
           trigger: ".reference-hero",
-          invalidateOnRefresh: true,
           start: "top top",
           end: "bottom top",
           scrub: 1,
@@ -55,6 +54,7 @@ export function PortfolioShell({ children }: { children: React.ReactNode }) {
         y: () => window.innerWidth <= 850 ? 0 : 80,
         ease: "none",
         scrollTrigger: {
+          invalidateOnRefresh: true,
           trigger: ".reference-hero",
           start: "top top",
           end: "bottom top",
@@ -132,26 +132,6 @@ export function PortfolioShell({ children }: { children: React.ReactNode }) {
 
       reveal(gsap.utils.toArray(".inspo-learn-row"), document.querySelector("#upskilling .inspo-learn-list"));
 
-      // Project visuals wipe in; project copy follows each image.
-      gsap.utils.toArray<HTMLElement>(".inspo-work-item").forEach((item) => {
-        const visual = item.querySelector(".inspo-work-preview");
-        const copy = item.querySelector(".inspo-work-copy");
-        const timeline = gsap.timeline({
-          scrollTrigger: {
-            trigger: item,
-            start: "top 82%",
-            toggleActions: "play none none reverse",
-          },
-        });
-        if (visual) timeline.from(visual, {
-          clipPath: "inset(0 100% 0 0)",
-          scale: 0.98,
-          duration: 0.9,
-          ease: "power3.inOut",
-        });
-        if (copy) timeline.from(copy, { y: 22, autoAlpha: 0, duration: 0.7, ease: "power3.out" }, "-=0.52");
-      });
-
       // Contact call-to-action arrives after the heading.
       reveal(
         gsap.utils.toArray(".contact-channel, .contact-status, .contact-links"),
@@ -177,19 +157,6 @@ export function PortfolioShell({ children }: { children: React.ReactNode }) {
         );
       });
 
-      // Work Preview Image Parallax Zoom
-      gsap.utils.toArray<HTMLElement>(".inspo-work-preview img:not(.contain-img)").forEach((img) => {
-        gsap.to(img, {
-          scale: 1.15,
-          ease: "none",
-          scrollTrigger: {
-            trigger: img.parentElement,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: true,
-          },
-        });
-      });
       const refresh = () => ScrollTrigger.refresh();
       window.addEventListener("load", refresh);
       const timer = window.setTimeout(refresh, 400);
@@ -205,7 +172,7 @@ export function PortfolioShell({ children }: { children: React.ReactNode }) {
   return (
     <div id="top" ref={containerRef} className="portfolio-root">
       <a href="#main-content" className="skip-link">Skip to content</a>
-      <Navbar />
+      <Navbar count={count} />
       {children}
     </div>
   );

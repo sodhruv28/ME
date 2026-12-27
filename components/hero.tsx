@@ -11,7 +11,7 @@ export function Hero() {
       </div>
       <div className="hero-summary">
         <h2>Full Stack Developer</h2>
-        <p>Building web, mobile, and AI products that are clear, useful, and made to work.</p>
+        <p>I build web and mobile applications, enterprise software and AI-integrated products.</p>
         <a href="#contact" className="pill pill-dark">Let’s collaborate <ArrowUpRight size={19} /></a>
       </div>
       <SocialLinks className="hero-socials" />

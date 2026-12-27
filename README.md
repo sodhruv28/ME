@@ -15,11 +15,10 @@ Open [localhost on port 3000](http://localhost:3000). Edit the page order in `ap
 
 ## Configuration
 
-Both environment variables are optional. Set them in `.env.local` for development and in the hosting environment for deployment.
+The Resend key is optional. Set it in `.env.local` for development and in the hosting environment for deployment.
 
 | Variable | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Absolute public origin for metadata, social previews and the sitemap. Defaults to https://sodhruv.me. |
 | `RESEND_API_KEY` | Server-only Resend key. Set it at build time to show the contact form and at runtime to deliver messages. Without it, visitors can still use the direct email link. |
 
 The contact route uses `contact@sodhruv.me` as the sender. Verify the sending domain in Resend before enabling delivery. Change the sender in `app/api/contact/route.ts` and the recipient in `lib/site.ts` when adapting the site. Rebuild after changing configuration.
@@ -34,7 +33,17 @@ npx playwright install chromium
 npm test
 ```
 
-Playwright starts the production build on localhost port 3189. To use an installed Chrome browser instead, set `PLAYWRIGHT_CHANNEL=chrome`. Tests cover five viewport widths, keyboard navigation, motion, project badges, section numbering, social metadata and contact validation. Form delivery is mocked. The form interaction test skips when the build has no Resend key. A placeholder key at build time is sufficient for local form tests.
+Playwright starts the production build on localhost port 3189. To use an installed Chrome browser instead, set `PLAYWRIGHT_CHANNEL=chrome`. Tests cover nine viewport widths, keyboard navigation, motion, project badges, section numbering, social metadata and contact validation. Form delivery is mocked. The form interaction test skips when the build has no Resend key. A placeholder key at build time is sufficient for local form tests.
+
+## Portfolio content
+
+The canonical origin is https://sodhruv.me. The order in `lib/projects.ts` drives case-study navigation and the work archive. Use `featured` for the initial view and assign filters from `lib/categories.ts`. Rebuild to regenerate static case studies, sharing images and the sitemap.
+
+The current default is `public/resume.pdf`. Add genuine files in `public/resumes/` and rebuild to enable the selector. The first file overrides the legacy default.
+
+- `Dhruv-Solanki-Full-Stack-Developer.pdf`
+- `Dhruv-Solanki-Flutter-Developer.pdf`
+- `Dhruv-Solanki-AI-Developer.pdf`
 
 ## Deployment
 

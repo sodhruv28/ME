@@ -1,26 +1,15 @@
 import { InspoSection } from "@/components/inspo-section";
 
 const techStack = [
-  {
-    category: "[A] FRONT-END ENGINEERING",
-    tools: ["React.js", "Flutter", "Next.js", "TypeScript", "JavaScript", "Redux", "HTML", "CSS", "Tailwind CSS", "GSAP"],
-  },
-  {
-    category: "[B] BACK-END & APIS",
-    tools: ["Node.js", "Express.js", "REST APIs", "Socket.IO", "WebRTC", "C# / .NET"],
-  },
-  {
-    category: "[C] AI & DATA",
-    tools: ["Gemini API", "Prompt Engineering", "LLM Integrations", "Selenium", "Web Scraping"],
-  },
-  {
-    category: "[D] DATABASE & INFRA",
-    tools: ["MongoDB", "Supabase", "MySQL", "Firebase", "Redis", "AWS EC2", "Render"],
-  },
-  {
-    category: "[E] TOOLS & WORKFLOW",
-    tools: ["Git / GitHub", "Postman", "Google Play Console", "VS Code", "Figma"],
-  },
+  { category: "LANGUAGES", tools: ["JavaScript", "TypeScript", "Python", "Dart", "SQL"] },
+  { category: "FRONTEND", tools: ["React.js", "Next.js", "Redux Toolkit", "Tailwind CSS", "GSAP"] },
+  { category: "BACKEND", tools: ["Node.js", "Express.js", "FastAPI", "REST APIs", "Socket.IO"] },
+  { category: "DATABASES", tools: ["MongoDB", "PostgreSQL", "MySQL", "Supabase", "Prisma"] },
+  { category: "MOBILE", tools: ["Flutter", "GetX", "Firebase", "OneSignal"] },
+  { category: "AI & COMPUTER VISION", tools: ["Gemini API", "YOLO", "OpenCV", "PyTorch"] },
+  { category: "CLOUD & DEVOPS", tools: ["AWS EC2", "Render", "Vercel", "Docker"] },
+  { category: "TESTING & TOOLS", tools: ["Git", "GitHub", "Playwright", "Selenium"] },
+  { category: "INTEGRATIONS", tools: ["WebRTC", "OAuth", "JWT", "Stripe"] },
 ];
 
 export function TechStack() {
@@ -29,7 +18,7 @@ export function TechStack() {
       id="techstack"
       index="05 / SKILLS"
       title="My tech stack"
-      headerMeta="TOOLS & TECHNOLOGIES"
+      headerMeta="TOOLS USED ACROSS PROJECTS"
     >
       <div className="inspo-tech-list">
         {techStack.map((group) => (

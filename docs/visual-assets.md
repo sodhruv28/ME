@@ -2,7 +2,7 @@
 
 Both assets were created with the built-in image generation/editing tool.
 The original portrait at `public/me.jpeg` is unchanged.
-Project and service screenshot areas are intentionally empty.
+Project previews use approved portfolio screenshots or a typographic cover.
 
 ## Portrait
 
@@ -27,6 +27,4 @@ Final prompt:
 Manrope is a visual approximation of the supplied screenshots. The exact
 reference typeface has not been verified from a source website or font file.
 
-To add project screenshots, put the files in `public/projects/` and set each
-project's optional `image` field in `lib/projects.ts`, for example
-`image: "/projects/parth.webp"`. Existing live links and ordering are preserved.
+Store approved, anonymized media in `public/projects/<slug>/`. Add an entry to the project's `media` array in `lib/projects.ts` with type, src, alt, width and height. Provide a poster for video previews. The first asset appears on the card and case study, and additional assets appear in the gallery. With no media, the project uses its title and industry as the cover.

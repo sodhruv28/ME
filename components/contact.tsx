@@ -1,3 +1,4 @@
+import { ResumeLink } from "./resume-link";
 import { ContactForm } from "@/components/contact-form";
 import { ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/lib/site";
@@ -6,7 +7,6 @@ import { Footer } from "@/components/footer";
 const contactLinks = [
   { label: "GITHUB", href: siteConfig.links.github },
   { label: "LINKEDIN", href: siteConfig.links.linkedin },
-  { label: "RESUME", href: siteConfig.links.resume },
 ];
 
 export function Contact() {
@@ -34,6 +34,7 @@ export function Contact() {
               {link.label}<ArrowUpRight size={14} aria-hidden="true" />
             </a>
           ))}
+          <ResumeLink />
         </nav>
       </div>
       <Footer />

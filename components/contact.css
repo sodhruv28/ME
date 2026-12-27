@@ -64,3 +64,24 @@
   .contact-channel > a { font-size: clamp(19px, 6.5vw, 36px); }
   .contact-links { gap: 16px; }
 }
+
+.resume-picker { position: relative; z-index: 5; }
+.resume-picker summary { cursor: pointer; list-style: none; }
+.contact-links { align-items: center; }
+.contact-links .resume-picker summary, .contact-links > a { text-transform: uppercase; font: 600 12px monospace; }
+.resume-picker > div {
+  position: absolute; right: 0; bottom: calc(100% + 10px); width: min(285px, 84vw);
+  padding: 8px 16px; background: white; border: 1px solid var(--border);
+}
+.resume-picker > div a { display: block; padding: 10px 0; font: 650 15px/1.4 var(--font-body); letter-spacing: normal; }
+.resume-picker small { display: block; font-weight: 400; color: var(--muted); }
+@media (max-width: 850px) {
+  .social-links, .contact-links { position: relative; }
+  .hero-socials { position: absolute; }
+  .resume-picker { position: static; }
+  .resume-picker > div { right: 0; }
+}
+@media (max-width: 600px) {
+  .hero-socials { position: relative; bottom: auto; right: auto; }
+  .hero-socials .resume-picker > div { right: 6%; }
+}

@@ -1,22 +1,16 @@
 import { InspoSection } from "@/components/inspo-section";
 
 const capabilities = [
-  { title: "Front-end Architecture", sub: "Own frontend architecture from initial design through production deployment." },
-  { title: "Full-Stack Development", sub: "Take a product from requirements to launch across the frontend and backend." },
-  { title: "React & Next.js Development", sub: "Build responsive interfaces and server-rendered pages with React and Next.js." },
-  { title: "Flutter & Mobile App Development", sub: "Develop cross-platform apps with Flutter and publish Android releases on Google Play." },
-  { title: "REST API Development", sub: "Design REST endpoints and connect web and mobile clients to shared services." },
-  { title: "Gemini / LLM API Integration", sub: "Use Gemini to compare resumes with job descriptions and score matches." },
-  { title: "AI-Assisted Development", sub: "Use coding assistants to prototype features and review implementation options." },
-  { title: "Real-time Systems", sub: "Build live chat and video calls with Socket.IO and WebRTC." },
-  { title: "Cloud & Deployment", sub: "Deploy apps on AWS EC2 and Render and automate releases with CI/CD." },
+  { title: "Full Stack Development", sub: "I build enterprise applications, dashboards and backend services with React, Next.js, Node.js and Express. I connect databases, REST APIs and third-party services, including authentication and role-based access." },
+  { title: "Mobile Application Development", sub: "I develop Flutter and Dart apps with state management, real-time data, Supabase or Firebase, push notifications and payments. I also manage Android signing and Google Play releases." },
+  { title: "AI Integration & Computer Vision", sub: "I integrate generative AI APIs and build prototypes for image and video processing, object detection and data analysis using Python and FastAPI." },
 ];
 
 export function Capabilities() {
   return (
     <InspoSection
       id="capabilities"
-      index="02 / CAPABILITIES"
+      index="02 / SERVICES"
       title="What I build"
       headerMeta="AREAS OF FOCUS"
     >
