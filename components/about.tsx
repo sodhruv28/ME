@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { InspoSection } from "@/components/inspo-section";
 
 const stats = [
@@ -16,10 +17,12 @@ export function About() {
       headerMeta="BACKGROUND & FOCUS"
       leftContent={
         <figure className="inspo-about-card">
-          <div className="about-logo-mark" role="img" aria-label="Dhruv Solanki monogram">
-            <div className="dp-logo"><span>D</span><span>S</span></div>
-          </div>
-          <figcaption><span>SUBJECT</span><strong>DHRUV SOLANKI</strong><span>STATUS</span><strong>AVAILABLE FOR PROJECTS</strong></figcaption>
+          <Image src="/me.jpeg" alt="" width={800} height={800}
+            sizes="(max-width: 600px) 72px, (max-width: 850px) 30vw, 280px" />
+          <figcaption>
+            <strong>Dhruv Solanki</strong>
+            <span>Available for projects</span>
+          </figcaption>
         </figure>
       }
     >

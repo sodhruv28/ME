@@ -71,43 +71,37 @@
   padding-top: 0;
 }
 .inspo-about-card {
-  max-width: 390px;
+  display: grid;
+  gap: 16px;
+  max-width: 280px;
   margin: 0;
 }
-.about-logo-mark {
-  display: grid;
-  place-items: center;
+.inspo-about-card img {
   width: 100%;
-  aspect-ratio: .75;
   height: auto;
-  margin: 0;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  background-color: #f1f1f1;
-  background-image: linear-gradient(rgba(30, 30, 30, .025) 1px, transparent 1px), linear-gradient(90deg, rgba(30, 30, 30, .025) 1px, transparent 1px);
-  background-size: 12px 12px;
+  filter: grayscale(1);
 }
-.dp-logo {
+.inspo-about-card figcaption strong {
+  font-size: 20px;
+  letter-spacing: -.035em;
+}
+.inspo-about-card figcaption span {
   display: flex;
-  flex-direction: column;
-  color: #26c166;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: clamp(100px, 17vw, 210px);
-  font-weight: 500;
-  line-height: .76;
-  letter-spacing: -.15em;
-}
-.dp-logo span:last-child { margin-left: .32em; }
-.inspo-about-card figcaption {
-  display: grid;
-  grid-template-columns: 72px 1fr;
-  gap: 9px 14px;
-  padding-top: 15px;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
   color: var(--muted);
-  font: 600 11px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
-  letter-spacing: .13em;
+  font: 500 11px/1.5 ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: .06em;
 }
-.inspo-about-card figcaption strong { color: var(--foreground); font-weight: 600; }
+.inspo-about-card figcaption span::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #26c166;
+}
 .inspo-about-text { display: grid; gap: 20px; }
 .inspo-about-text p { color: var(--muted); font-size: clamp(16px, 1.3vw, 19px); line-height: 1.8; }
 .inspo-about-text strong { color: var(--foreground); }
@@ -293,7 +287,7 @@
   .inspo-section-meta { display: block; margin-top: 14px; padding: 0; text-align: left; }
   .inspo-section-body { padding-top: 28px; }
   .inspo-section-body.has-aside { grid-template-columns: 1fr; gap: 28px; }
-  .inspo-about-card { max-width: 280px; }
+  .inspo-about-card { grid-template-columns: 72px 1fr; align-items: center; max-width: none; }
   .inspo-about-stats { gap: 22px 12px; margin-top: 26px; padding-top: 18px; }
   .inspo-stat-value { font-weight: 700; font-size: 30px; }
   .inspo-cap-row { grid-template-columns: 32px minmax(0, 1fr); gap: 10px; min-height: 76px; padding: 14px 0; }
