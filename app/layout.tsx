@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: `${siteConfig.name} | Full Stack Developer`,
-    description: "Crafting digital experiences that actually work.",
+    description: siteConfig.description,
     url: siteConfig.url,
     siteName: `${siteConfig.name} Portfolio`,
     locale: "en_US",
@@ -36,8 +36,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    images: ["/opengraph-image"],
     title: `${siteConfig.name} | Full Stack Developer`,
-    description: "Crafting digital experiences that actually work.",
+    description: siteConfig.description,
   },
 };
 

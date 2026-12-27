@@ -1,0 +1,15 @@
+.contact { max-width: 650px; margin-bottom: 28px; }
+.contact summary { cursor: pointer; font-weight: 650; }
+.contact form { display: grid; gap: 16px; margin-top: 18px; }
+.contact label { display: grid; gap: 6px; font-size: 15px; }
+.contact input, .contact textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  background: white;
+  border: 1px solid #aaa;
+  border-radius: 6px;
+  font-size: 16px;
+}
+.contact button { justify-self: start; }
+.contact button:disabled { opacity: .65; }

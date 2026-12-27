@@ -1,24 +1,40 @@
+import { ContactForm } from "@/components/contact-form";
 import { ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/lib/site";
 import { Footer } from "@/components/footer";
 
-export function Contact() {
-  const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(siteConfig.email)}&su=${encodeURIComponent("Project inquiry from your portfolio")}`;
+const contactLinks = [
+  { label: "GITHUB", href: siteConfig.links.github },
+  { label: "LINKEDIN", href: siteConfig.links.linkedin },
+  { label: "RESUME", href: siteConfig.links.resume },
+];
 
+export function Contact() {
   return (
     <section id="contact" className="contact-section panel">
-      <div className="contact-content" data-reveal>
-        <span className="availability"><span />Available for New Project</span>
-        <h2>HAVE A PROJECT IN MIND?</h2>
-        <p>Together, we can create something clear and impactful. Let’s collaborate to bring your ideas to life in a way that resonates with everyone.</p>
-        <a
-          href={gmailComposeUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="pill pill-dark contact-button"
-        >
-          Contact Me <ArrowUpRight size={20} />
-        </a>
+      <div className="contact-content">
+        <div className="contact-heading">
+          <div className="inspo-section-index"><span aria-hidden="true" /><span>07 / CONTACT</span></div>
+          <div className="inspo-section-heading-row">
+            <h2>Let&apos;s build something useful.</h2>
+            <span className="inspo-section-meta">GET IN TOUCH</span>
+          </div>
+        </div>
+        <div className="contact-channel">
+          <span className="contact-label">PRIMARY CHANNEL - CLICK TO EMAIL</span>
+          <a href={`mailto:${siteConfig.email}?subject=${encodeURIComponent("Project inquiry from your portfolio")}`}>
+            {siteConfig.email}<ArrowUpRight aria-hidden="true" />
+          </a>
+        </div>
+        <p className="contact-status"><span aria-hidden="true" />AVAILABLE FOR SELECT PROJECTS</p>
+        {process.env.RESEND_API_KEY && <ContactForm />}
+        <nav className="contact-links" aria-label="Contact and profile links">
+          {contactLinks.map((link) => (
+            <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer">
+              {link.label}<ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          ))}
+        </nav>
       </div>
       <Footer />
     </section>

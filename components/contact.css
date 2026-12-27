@@ -1,0 +1,66 @@
+.contact-section {
+  min-height: 0;
+  padding: clamp(70px, 8vw, 120px) 5% 38px;
+  background: var(--background);
+}
+.contact-content { max-width: 1400px; margin: 0 auto; text-align: left; }
+.contact-heading { overflow: hidden; border-top: 1px solid var(--border); padding-top: 18px; }
+.contact-heading h2 {
+  max-width: 900px;
+  margin: 0;
+  color: var(--foreground);
+  font-size: clamp(42px, 8vw, 112px);
+  font-weight: 750;
+  line-height: .98;
+  letter-spacing: -.065em;
+}
+.contact-channel { margin-top: clamp(38px, 6vw, 76px); }
+.contact-label {
+  display: block;
+  margin-bottom: 16px;
+  color: var(--muted);
+  font: 600 11px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: .16em;
+}
+.contact-channel > a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: 1000px;
+  padding-bottom: 13px;
+  border-bottom: 2px solid #26c166;
+  font-size: clamp(24px, 5vw, 66px);
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -.055em;
+  overflow-wrap: anywhere;
+}
+.contact-channel > a svg { flex: 0 0 auto; width: clamp(20px, 3vw, 34px); height: auto; }
+.contact-status {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 22px 0 25px;
+  color: var(--muted);
+  font: 600 11px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: .14em;
+}
+.contact-status > span { width: 7px; height: 7px; background: #26c166; border-radius: 50%; }
+.contact-links { display: flex; flex-wrap: wrap; gap: 28px; }
+.contact-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font: 600 11px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: .15em;
+}
+.contact-links a:hover { color: var(--foreground); }
+@media (max-width: 600px) {
+  .contact-section { padding: 58px 6% 28px; }
+  .contact-heading .inspo-section-heading-row { padding-bottom: 20px; }
+  .contact-heading h2 { font-size: clamp(38px, 10vw, 58px); }
+  .contact-channel > a { font-size: clamp(19px, 6.5vw, 36px); }
+  .contact-links { gap: 16px; }
+}

@@ -5,9 +5,10 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { projects } from "@/lib/projects";
 
 const items = [
-  { label: "Work", href: "#work", count: String(projects.length).padStart(2, "0") },
-  { label: "Service", href: "#service", count: "3" },
-  { label: "Experience", href: "#experience" },
+  { label: "About", href: "#about" },
+  { label: "Work", href: "#experience" },
+  { label: "Projects", href: "#work", count: String(projects.length).padStart(2, "0") },
+  { label: "Skills", href: "#techstack" },
   { label: "Contact", href: "#contact" },
 ];
 

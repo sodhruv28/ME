@@ -2,7 +2,6 @@ import { Resend } from "resend";
 import { NextResponse } from "next/server";
 import { siteConfig } from "@/lib/site";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
 const RATE_LIMIT_WINDOW_MS = 60 * 1000;
 const RATE_LIMIT_MAX_REQUESTS = 3;
 const rateLimitBuckets = new Map<string, { count: number; resetAt: number }>();
@@ -81,7 +80,10 @@ export async function POST(req: Request) {
       );
     }
 
-    const body = await req.json();
+    const body = await req.json().catch(() => null);
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return NextResponse.json({ error: "Invalid message." }, { status: 400 });
+    }
     const name = asTrimmedString(body.name);
     const email = asTrimmedString(body.email);
     const subject = asTrimmedString(body.subject);
@@ -126,7 +128,8 @@ export async function POST(req: Request) {
     const headerSubject = sanitizeHeader(subject) || `New Inquiry: ${name}`;
     const textSubject = sanitizeHeader(subject) || "No Subject Provided";
 
-    const { data, error } = await resend.emails.send({
+    const resend = new Resend(process.env.RESEND_API_KEY);
+    const { error } = await resend.emails.send({
       from: `${siteConfig.name} <contact@sodhruv.me>`,
       to: [siteConfig.email],
       subject: headerSubject,
@@ -156,7 +159,7 @@ export async function POST(req: Request) {
       );
     }
 
-    return NextResponse.json({ success: true, data });
+    return NextResponse.json({ success: true });
   } catch {
     return NextResponse.json(
       { error: "Internal Server Error" },

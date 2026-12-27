@@ -1,80 +1,52 @@
-import { Github, Instagram, Linkedin } from "lucide-react";
-import { projects } from "@/lib/projects";
-import { siteConfig } from "@/lib/site";
+import { InspoSection } from "@/components/inspo-section";
 
-const aiProjectCount = projects.filter((project) =>
-  /gemini|\bai\b/i.test(`${project.title} ${project.desc} ${project.stack}`),
-).length;
+const stats = [
+  { value: "5+", label: "PRODUCTS\nSHIPPED" },
+  { value: "32", label: "TENDER\nSOURCES" },
+  { value: "1", label: "APP ON\nPLAY STORE" },
+  { value: "MCA", label: "PURSUING\nAT VNSGU" },
+];
 
 export function About() {
   return (
-    <section
+    <InspoSection
       id="about"
-      className="py-24 md:py-40 px-6 md:px-12 lg:px-32 max-w-[1400px] mx-auto overflow-hidden"
+      index="01 / ABOUT"
+      title="About me"
+      headerMeta="BACKGROUND & FOCUS"
+      leftContent={
+        <figure className="inspo-about-card">
+          <div className="about-logo-mark" role="img" aria-label="Dhruv Solanki monogram">
+            <div className="dp-logo"><span>D</span><span>S</span></div>
+          </div>
+          <figcaption><span>SUBJECT</span><strong>DHRUV SOLANKI</strong><span>STATUS</span><strong>AVAILABLE FOR PROJECTS</strong></figcaption>
+        </figure>
+      }
     >
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-20 items-start">
-        <div>
-          <h2 className="font-logo text-4xl sm:text-6xl md:text-[80px] font-medium text-foreground leading-[0.9] mb-6 tracking-tighter">
-            sodhruv<span className="text-accent">.</span>
-          </h2>
-          <div className="w-[2px] h-10 bg-accent ml-2" />
-        </div>
-
-        <div className="flex flex-col gap-8 md:gap-10">
-          <p className="text-base md:text-[17px] text-muted leading-[1.8] font-normal pt-2">
-            I&apos;m a full stack developer based in {siteConfig.location},
-            currently pursuing my MCA at VNSGU. I build complete,
-            production-ready products — from AI-integrated mobile apps to
-            real-time web platforms. When I&apos;m not coding, I&apos;m gaming,
-            watching anime, or sketching.
+      <div className="inspo-about-content">
+        <div className="inspo-about-text">
+          <p>
+            I’m Dhruv Solanki, a full-stack developer based in Surat, India.
+            I take web and mobile products from the first screen to release.
+            For Parth, I built a therapy centre’s app and admin dashboard
+            and published the app on <strong>Google Play</strong>.
           </p>
-
-          <div className="flex flex-wrap gap-4">
-            <div className="px-5 py-3 bg-card border border-border-subtle rounded-lg flex items-center gap-3">
-              <div className="w-1.5 h-1.5 bg-accent rounded-full shadow-[0_0_8px_rgba(59,130,246,0.8)]" />
-              <span className="text-[13px] text-foreground">
-                {projects.length} Projects Shipped
-              </span>
+          <p>
+            I built Aid-LINK to collect tenders from <strong>32 international sources</strong>.
+            In one recorded run, it processed <strong>1,732 tenders from 27 sources</strong> in
+            1 hour and 33 minutes. I used Node.js for collection and streamed
+            progress to a React dashboard.
+          </p>
+        </div>
+        <div className="inspo-about-stats">
+          {stats.map((stat) => (
+            <div className="inspo-stat" key={stat.label}>
+              <span className="inspo-stat-value">{stat.value}</span>
+              <span className="inspo-stat-label">{stat.label}</span>
             </div>
-            <div className="px-5 py-3 bg-card border border-border-subtle rounded-lg flex items-center gap-3">
-              <div className="w-1.5 h-1.5 bg-accent rounded-full shadow-[0_0_8px_rgba(59,130,246,0.8)]" />
-              <span className="text-[13px] text-foreground">
-                {aiProjectCount} AI Apps Built
-              </span>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-6 mt-4">
-            <a
-              href={siteConfig.links.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted hover:text-foreground transition-colors p-2"
-              aria-label="GitHub"
-            >
-              <Github size={24} />
-            </a>
-            <a
-              href={siteConfig.links.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted hover:text-foreground transition-colors p-2"
-              aria-label="LinkedIn"
-            >
-              <Linkedin size={24} />
-            </a>
-            <a
-              href={siteConfig.links.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted hover:text-foreground transition-colors p-2"
-              aria-label="Instagram"
-            >
-              <Instagram size={24} />
-            </a>
-          </div>
+          ))}
         </div>
       </div>
-    </section>
+    </InspoSection>
   );
 }
